@@ -48,10 +48,23 @@ Project tests only run with `--tests`, `--gate` or in CI, because a local run ca
 - **Before Claude says "done":** a typecheck if this session edited `.ts` files or a `tsconfig`, and a boundary check if it edited code and the project has a `.dependency-cruiser` config. New problems send Claude back, up to three times. After that you get a warning listing what's still broken.
 - Problems that were there before the session don't block Claude. You get a one-line note instead.
 - If a tool crashes, times out or isn't installed, you get a warning. Claude isn't sent to fix it, and it doesn't count as a pass.
-- Edits made through Bash, such as `sed` or a code generator, aren't tracked. If a turn only made edits that way, the "done" checks don't run.
+- Edits made through Bash, such as `sed` or a code generator, aren't tracked by the typecheck and boundary check. If a turn only made edits that way, those checks don't run. The stop-and-ask check below does see them.
 - The hooks do nothing in projects without Node, ESLint, tsconfig, a dependency-cruiser config or DESIGN.md.
 - The hooks and scripts need a POSIX shell. They're tested on macOS and Linux, not on Windows.
 - To turn them off for one project, run `mkdir -p .claude && touch .claude/guards-off`.
+
+### Stop-and-ask (projects with `.devkit/config.json`)
+- `.devkit/config.json` lists triggers: changes that need your approval, such as a new dependency, a new migration, a change to auth code or a new top-level folder. `/agent-discipline:bootstrap` creates it. `docs/DECISIONS.md`, `.devkit/` and `.claude/guards-off` are always protected.
+- **Before an edit** that hits a trigger, you're asked. To approve a change for good, list its key on an accepted ADR's `**Approves:**` line, such as `**Approves:** dependency:zod`. An ADR can't approve edits to the protected files.
+- **When a session starts,** the plugin records the commit and the files that were already changed. **Before "done",** it compares against that, so changes made through Bash and commits made during the session are caught too, and your own uncommitted work isn't. Each unapproved change sends Claude back once to ask you or revert it. If it's still there at the next stop, it's queued.
+- **Nobody watching:** set `DEVKIT_UNATTENDED=1` for overnight runs. The `bypassPermissions` and `dontAsk` modes count as unattended too. Changes that need approval are then denied and written to `.devkit/queue/`, one file each, to review in the morning or in the pull request.
+- In `auto` mode a classifier may answer the prompt, so Stop asks about the change again.
+- `.claude/guards-off` only turns the hooks off if it existed when the session started.
+- A dependency trigger has three keys, so approving a package doesn't approve redirecting it: `dependency:zod` (added), `dependency-source:zod@github:org/zod` (a version that isn't a semver range or tag) and `dependency-override:zod@1.2.3` (an override). Lockfiles aren't read, and the bootstrap template protects `.npmrc`, `.yarnrc.yml` and `.pnpmfile.cjs`.
+- Deleting or breaking the config, or changing DECISIONS.md through Bash, changes nothing for the session: the rules and approvals from the session start still apply, and the change is reported. So are changes to git's own setup that can hide files (filters, fsmonitor, `info/exclude`, `info/attributes`), new `assume-unchanged`/`skip-worktree` flags, new ignore rules that hide something, and any change to `.devkit/queue/` the hooks didn't make.
+- A pull, merge or branch switch during a session shows up as the session's changes. Claude is told to tell you rather than revert them.
+- These are local hooks, and Claude runs commands as your user, so they catch mistakes and the routes around them found so far, not a determined agent. When they can't check, they say so. The CI check is what enforces the rules. ADR-023 lists the known gaps.
+- `/agent-discipline:doctor` shows the triggers in use, and whether the config or git is broken.
 
 ### Design guard exceptions
 - To silence it on one line, add a comment containing `design-guard-ignore`. The audit counts these.
@@ -74,7 +87,7 @@ plugins/agent-discipline/
   agents/*-auditor        security, reliability, performance, maintainability, tooling
   agents/audit-verifier   tries to disprove findings before they reach the report
   agents/design-critic    reviews screenshots against DESIGN.md without seeing the code
-  hooks/ + scripts/       pre-edit baseline; post-edit lint and design guard; stop-time typecheck and boundary check
+  hooks/ + scripts/       session start point; pre-edit stop-and-ask and baseline; post-edit lint and design guard; stop-time typecheck, boundary check and stop-and-ask
 ```
 
 ## Make it yours
