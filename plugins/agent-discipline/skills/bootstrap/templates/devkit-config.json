@@ -1,0 +1,9 @@
+{
+  "protected": [".npmrc", ".yarnrc.yml", ".pnpmfile.cjs"],
+  "triggers": [
+    { "name": "dependency", "kind": "dependency", "paths": ["**/package.json"] },
+    { "name": "migration", "kind": "new-file", "paths": ["src/db/migrations/**"] },
+    { "name": "auth", "kind": "change", "paths": ["src/auth"] },
+    { "name": "top-level", "kind": "top-level-folder" }
+  ]
+}

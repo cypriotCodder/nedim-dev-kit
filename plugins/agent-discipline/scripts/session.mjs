@@ -40,6 +40,48 @@ export function openSession(root, sessionId = "no-session") {
       writeFileSync(path(`baseline-${hash(checkId)}`), JSON.stringify({ keys }));
     },
 
+    // Where the session started, for the stop-and-ask check. Written once: a resumed session keeps it.
+    start: () => readJson(path("start")),
+    saveStart(record) {
+      prepare();
+      try { writeFileSync(path("start"), JSON.stringify(record), { flag: "wx" }); }
+      catch (e) { if (e.code !== "EEXIST") throw e; }
+    },
+
+    // Whether the latest edit of a file was cleared before it ran (nothing needed approval, an ADR
+    // approved it, or the user was asked in a mode that really shows the prompt): the hash of the
+    // content that was cleared, or false.
+    setCleared(rel, cleared) {
+      prepare();
+      writeFileSync(path(`cleared-${hash(rel)}`), JSON.stringify(cleared));
+    },
+    cleared: (rel) => readJson(path(`cleared-${hash(rel)}`)) ?? false,
+
+    // The state a cleared edit left a file in. Stop doesn't ask again about a file still in that state.
+    recordAllowed(rel, state) {
+      prepare();
+      appendFileSync(path("allowed"), JSON.stringify({ rel, ...state }) + "\n");
+    },
+    allowed(rel) {
+      let text;
+      try { text = readFileSync(path("allowed"), "utf8"); } catch { return []; }
+      // A line that can't be read approves nothing.
+      const entries = text.split("\n").flatMap((line) => { try { return [JSON.parse(line)]; } catch { return []; } });
+      return entries.filter((a) => typeof a?.rel === "string" && typeof a.hash === "string" && (rel === undefined || a.rel === rel));
+    },
+
+    // Queue files the hooks wrote in this session, with the hash they wrote. Any other change to the
+    // queue counts as a change to a protected file.
+    recordQueued(entry) {
+      prepare();
+      appendFileSync(path("queued"), JSON.stringify(entry) + "\n");
+    },
+    queuedByHooks() {
+      let text;
+      try { text = readFileSync(path("queued"), "utf8"); } catch { return []; }
+      return text.split("\n").flatMap((line) => { try { return [JSON.parse(line)]; } catch { return []; } });
+    },
+
     blocks: () => readJson(path("blocks")) ?? 0,
     setBlocks(count) {
       prepare();

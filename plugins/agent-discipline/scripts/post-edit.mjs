@@ -5,13 +5,17 @@
 //    (raw colors, arbitrary Tailwind values, raw palette classes, emoji, generic "AI" patterns).
 // Exit 2 = feedback goes to Claude so it fixes the problem itself. Exit 0 = all good / not applicable.
 //
-// Opt out per project: create .claude/guards-off
+// It also remembers the state an edit left the file in when the stop-and-ask check cleared it
+// beforehand, so Stop doesn't ask about it again (ADR-023).
+//
+// Opt out per project: create .claude/guards-off (it only counts if it existed when the session started)
 // Silence one line: add a comment containing "design-guard-ignore"
 // Allow a rule for the whole project: add <!-- design-guard: allow gradient, inter --> to DESIGN.md
 
 import { existsSync, readFileSync } from "node:fs";
 import { join, extname, basename, dirname } from "node:path";
 import { projectPath } from "./checks.mjs";
+import { guardsOffActive, recordEdit } from "./devkit.mjs";
 import { openSession } from "./session.mjs";
 import { ESLINT_FILE, findLocalBin, runTool, warnUser } from "../skills/audit/lib/project.mjs";
 
@@ -20,7 +24,7 @@ const root = process.env.CLAUDE_PROJECT_DIR || input.cwd || process.cwd();
 const ti = input.tool_input || {};
 const file = ti.file_path;
 
-if (!file || existsSync(join(root, ".claude", "guards-off"))) process.exit(0);
+if (!file) process.exit(0);
 
 const rel = projectPath(root, file);
 if (!rel) process.exit(0);
@@ -29,6 +33,12 @@ const ext = extname(file).toLowerCase();
 const problems = [];
 const warnings = [];
 const session = openSession(root, input.session_id);
+if (guardsOffActive(root, session.start())) process.exit(0);
+try {
+  recordEdit(root, rel, session);
+} catch (e) {
+  warnings.push(`agent-discipline: couldn't record the approved state of ${rel} (${e.code || e.message}), so Stop may ask about it again.`);
+}
 
 // ---------- 1. Session marker ----------
 try {

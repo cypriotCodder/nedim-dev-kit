@@ -45,6 +45,15 @@ Show the user the plan in a short list, then do it:
   - `"check": "npm run typecheck && npm run lint && npm run deps && npm test --if-present"`
 - Run `npm run check` and fix only what the setup itself broke. Report pre-existing failures and don't fix them unasked.
 
+- **Stop-and-ask triggers.** Copy `templates/devkit-config.json` to `.devkit/config.json` and fit it to the project: the real migrations folder, auth code and any other paths whose changes the user wants to approve. Each trigger has a `name`, a `kind` and `paths`:
+  - `dependency`: a package added to a matched `package.json`
+  - `new-file`: a new file under the paths, such as a migration
+  - `change`: any change under the paths, such as auth code
+  - `top-level-folder`: a new folder at the project root (no `paths`)
+
+  `docs/DECISIONS.md`, `.devkit/` and `.claude/guards-off` are always protected. Add more under `protected`. Show the user the triggers and let them adjust the list. The rules apply from the next session.
+- **CLAUDE.md note.** Add to Conventions: "Changes listed in `.devkit/config.json` need approval. If a hook stops one, ask the user, or carry on with other work if they're away. An accepted ADR with an `**Approves:**` line approves a specific change."
+
 The plugin's hooks are already active: ESLint runs on every edited file, and `tsc` and the boundary rules run before each "done" on turns that edited code. They need no per-project setup.
 
 ## 4. Frontend?

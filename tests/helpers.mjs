@@ -2,6 +2,7 @@
 // output and written files, so they survive internal rewrites of the scripts.
 
 import { spawnSync } from "node:child_process";
+import { createHash } from "node:crypto";
 import { chmodSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
@@ -13,6 +14,7 @@ export const PLUGIN = join(REPO, "plugins", "agent-discipline");
 const PRE_EDIT = join(PLUGIN, "scripts", "pre-edit.mjs");
 const POST_EDIT = join(PLUGIN, "scripts", "post-edit.mjs");
 const STOP_CHECK = join(PLUGIN, "scripts", "stop-check.mjs");
+const SESSION_START = join(PLUGIN, "scripts", "session-start.mjs");
 const COLLECT = join(PLUGIN, "skills", "audit", "collect.mjs");
 
 const tempDirs = [];
@@ -77,6 +79,12 @@ function cleanEnv(extra = {}) {
 const sessionTmp = mkdtempSync(join(tmpdir(), "adk-sessions-"));
 tempDirs.push(sessionTmp);
 
+// The folder a hook keeps one session's state in, for tests that tamper with it.
+export function sessionDir(root, session = "s1") {
+  const id = createHash("sha256").update(`${resolve(root)}\0${session}`).digest("hex").slice(0, 32);
+  return join(sessionTmp, `agent-discipline-${process.getuid()}`, id);
+}
+
 function runHook(script, root, input, env) {
   const r = spawnSync(process.execPath, [script], {
     cwd: root,
@@ -95,6 +103,21 @@ export const preEdit = (root, path, { session = "s1", env } = {}) =>
 export function edit(root, path, content, { session = "s1", env } = {}) {
   const file = write(root, path, content);
   return runHook(POST_EDIT, root, { session_id: session, tool_name: "Write", tool_input: { file_path: file, content } }, env);
+}
+
+// The SessionStart hook.
+export const sessionStart = (root, { session = "s1", source = "startup", env } = {}) =>
+  runHook(SESSION_START, root, { session_id: session, hook_event_name: "SessionStart", source }, env);
+
+// The PreToolUse hook for any edit tool, with its real input. `mode` is the permission mode.
+export const preTool = (root, tool, toolInput, { session = "s1", mode, env } = {}) =>
+  runHook(PRE_EDIT, root, { session_id: session, tool_name: tool, ...(mode ? { permission_mode: mode } : {}), tool_input: { ...toolInput, file_path: join(root, toolInput.file_path) } }, env);
+
+// The PreToolUse hook's permission decision, or null when it made none.
+export function decisionOf(result) {
+  const line = result.stdout.trim().split("\n").filter(Boolean).at(-1);
+  if (!line) return null;
+  return JSON.parse(line).hookSpecificOutput?.permissionDecision ?? null;
 }
 
 export const stop = (root, { session = "s1", active = false, env } = {}) =>

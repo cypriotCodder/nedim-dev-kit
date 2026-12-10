@@ -17,6 +17,7 @@ import { accessSync, constants, existsSync, mkdtempSync, readdirSync, readFileSy
 import { tmpdir } from "node:os";
 import { basename, dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { CONFIG_FILE, gitHead, loadConfig } from "../audit/lib/devkit.mjs";
 import { loadExceptions, loadRisks } from "../audit/lib/exceptions.mjs";
 import { ESLINT_FILE, TS_FILE, countTypeErrors, findBoundaryConfig, findLocalBin, readPackageJson, runBoundaryCheck, runTool, scanProject } from "../audit/lib/project.mjs";
 import { KIT_VERSION } from "../audit/lib/version.mjs";
@@ -244,6 +245,19 @@ function baseline() {
   return active(`${base.date}, commit ${String(base.commit).slice(0, 8)}`);
 }
 
+// The edit hook can't see changes made through Bash, so without git Stop can't check them either.
+function stopAndAsk() {
+  const loaded = loadConfig(root);
+  if (loaded.state === "none") return off(`no ${CONFIG_FILE}`);
+  if (loaded.state === "broken") return broken(loaded.reason);
+  const head = gitHead(root);
+  if (head.state !== "ok") return broken(`git can't be read (${head.reason}), so Stop can't see what a session changed`);
+  const { triggers, protectedGlobs } = loaded.config;
+  const list = triggers.length ? triggers.map((t) => `${t.name} (${t.kind})`).join(", ") : "none";
+  const unattended = process.env.DEVKIT_UNATTENDED === "1" ? "; DEVKIT_UNATTENDED=1 is set, so changes are queued instead of asked" : "";
+  return active(`triggers: ${list}; ${protectedGlobs.length} protected paths${unattended}`);
+}
+
 const scanner = (name, why) => () => (onPath(name) ? active("installed") : off(`not installed (${why})`));
 
 const CHECKS = [
@@ -253,6 +267,7 @@ const CHECKS = [
   ["ESLint on edit", hook(eslint)],
   ["Boundary check", hook(boundaries)],
   ["Design guard", hook(designGuard)],
+  ["Stop-and-ask", hook(stopAndAsk)],
   ["CI gate copy", ciGate],
   ["Accepted exceptions", exceptionsFile],
   ["Audit baseline", baseline],

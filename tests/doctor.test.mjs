@@ -46,7 +46,7 @@ describe("doctor", () => {
     test("an untouched plugin is active and counts its scripts", () => {
       const g = check(plugin()).get("Hook scripts");
       assert.equal(g.state, "active");
-      assert.match(g.detail, /^4 scripts/); // the three hooks and run-node.sh
+      assert.match(g.detail, /^5 scripts/); // the four hooks and run-node.sh
     });
 
     test("a deleted script is broken", () => {
