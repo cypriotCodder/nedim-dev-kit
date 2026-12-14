@@ -1,0 +1,22 @@
+{
+  "receivedAt": "2026-12-14T13:21:37.228Z",
+  "input": {
+    "session_id": "78c43d55-08b1-479b-8907-87ef2bd57900",
+    "transcript_path": "/Users/USER/.claude/projects/-Users-USER-office-probe/78c43d55-08b1-479b-8907-87ef2bd57900.jsonl",
+    "cwd": "/Users/USER/office-probe",
+    "scratchpad_dir": "/private/tmp/claude-501/-Users-USER-office-probe/78c43d55-08b1-479b-8907-87ef2bd57900/scratchpad",
+    "prompt_id": "899be3d7-401d-4e1e-be17-7f98d273cbc5",
+    "permission_mode": "auto",
+    "effort": {
+      "level": "medium"
+    },
+    "hook_event_name": "PreToolUse",
+    "tool_name": "Agent",
+    "tool_input": {
+      "description": "Office probe writer run",
+      "prompt": "Do your probe task.",
+      "subagent_type": "office:probe-writer"
+    },
+    "tool_use_id": "toolu_01SKPuNJzR8jVMpRMz9Hrm8p"
+  }
+}

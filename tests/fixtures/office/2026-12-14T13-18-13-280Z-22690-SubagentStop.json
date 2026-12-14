@@ -1,0 +1,30 @@
+{
+  "receivedAt": "2026-12-14T13:18:13.281Z",
+  "input": {
+    "session_id": "78c43d55-08b1-479b-8907-87ef2bd57900",
+    "transcript_path": "/Users/USER/.claude/projects/-Users-USER-office-probe/78c43d55-08b1-479b-8907-87ef2bd57900.jsonl",
+    "cwd": "/Users/USER/office-probe",
+    "scratchpad_dir": "/private/tmp/claude-501/-Users-USER-office-probe/78c43d55-08b1-479b-8907-87ef2bd57900/scratchpad",
+    "prompt_id": "bd9166b1-3d98-4b16-afa5-058fc75fe5e0",
+    "permission_mode": "auto",
+    "agent_id": "a921a2646c6c5c9ef",
+    "agent_type": "",
+    "effort": {
+      "level": "medium"
+    },
+    "hook_event_name": "SubagentStop",
+    "stop_hook_active": false,
+    "agent_transcript_path": "/Users/USER/.claude/projects/-Users-USER-office-probe/78c43d55-08b1-479b-8907-87ef2bd57900/subagents/agent-a921a2646c6c5c9ef.jsonl",
+    "last_assistant_message": "[redacted: main-session text]",
+    "background_tasks": [
+      {
+        "id": "a95c9916266f7223b",
+        "type": "subagent",
+        "status": "running",
+        "description": "Office probe reader background",
+        "agent_type": "office:probe-reader"
+      }
+    ],
+    "session_crons": []
+  }
+}

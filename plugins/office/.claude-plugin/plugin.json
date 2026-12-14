@@ -1,0 +1,11 @@
+{
+  "name": "office",
+  "displayName": "Office",
+  "version": "0.1.0",
+  "description": "In development. A software factory of department agents with a logging hook and a desktop app. This version only captures hook payloads for build step 1.",
+  "author": {
+    "name": "Nedim Hüray"
+  },
+  "license": "MIT",
+  "keywords": ["agents", "review", "workflow"]
+}

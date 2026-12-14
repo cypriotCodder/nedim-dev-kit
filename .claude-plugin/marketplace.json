@@ -9,6 +9,11 @@
       "name": "agent-discipline",
       "source": "./plugins/agent-discipline",
       "description": "Bootstrap any repo with CLAUDE.md, specs, decision log, lint/type guardrails, a design system and a screenshot-driven UI review loop"
+    },
+    {
+      "name": "office",
+      "source": "./plugins/office",
+      "description": "In development: department agents, a logging hook and a desktop app that shows each app as a production line. Currently the build-step-1 capture version."
     }
   ]
 }
