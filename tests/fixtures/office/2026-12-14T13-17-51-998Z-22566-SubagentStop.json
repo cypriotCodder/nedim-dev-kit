@@ -1,0 +1,29 @@
+{
+  "receivedAt": "2026-12-14T13:17:52.015Z",
+  "input": {
+    "session_id": "78c43d55-08b1-479b-8907-87ef2bd57900",
+    "transcript_path": "/Users/USER/.claude/projects/-Users-USER-office-probe/78c43d55-08b1-479b-8907-87ef2bd57900.jsonl",
+    "cwd": "/Users/USER/office-probe",
+    "scratchpad_dir": "/private/tmp/claude-501/-Users-USER-office-probe/78c43d55-08b1-479b-8907-87ef2bd57900/scratchpad",
+    "prompt_id": "a1fdd4f5-2aa2-4b3f-9ee8-7c6e995b64b1",
+    "permission_mode": "auto",
+    "agent_id": "ae54cdde075a2ba7e",
+    "agent_type": "office:probe-reader",
+    "effort": {
+      "level": "medium"
+    },
+    "hook_event_name": "SubagentStop",
+    "stop_hook_active": false,
+    "agent_transcript_path": "/Users/USER/.claude/projects/-Users-USER-office-probe/78c43d55-08b1-479b-8907-87ef2bd57900/subagents/agent-ae54cdde075a2ba7e.jsonl",
+    "background_tasks": [
+      {
+        "id": "ae54cdde075a2ba7e",
+        "type": "subagent",
+        "status": "running",
+        "description": "Office probe reader run",
+        "agent_type": "office:probe-reader"
+      }
+    ],
+    "session_crons": []
+  }
+}

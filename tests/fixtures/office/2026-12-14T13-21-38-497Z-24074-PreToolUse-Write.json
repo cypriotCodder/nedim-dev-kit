@@ -1,0 +1,23 @@
+{
+  "receivedAt": "2026-12-14T13:21:38.497Z",
+  "input": {
+    "session_id": "78c43d55-08b1-479b-8907-87ef2bd57900",
+    "transcript_path": "/Users/USER/.claude/projects/-Users-USER-office-probe/78c43d55-08b1-479b-8907-87ef2bd57900.jsonl",
+    "cwd": "/Users/USER/office-probe",
+    "scratchpad_dir": "/private/tmp/claude-501/-Users-USER-office-probe/78c43d55-08b1-479b-8907-87ef2bd57900/scratchpad",
+    "prompt_id": "899be3d7-401d-4e1e-be17-7f98d273cbc5",
+    "permission_mode": "auto",
+    "agent_id": "ac40261c800d37363",
+    "agent_type": "office:probe-writer",
+    "effort": {
+      "level": "medium"
+    },
+    "hook_event_name": "PreToolUse",
+    "tool_name": "Write",
+    "tool_input": {
+      "file_path": "/Users/USER/office-probe/probe-notes.txt",
+      "content": "first line\n"
+    },
+    "tool_use_id": "toolu_015H5isDT9dzNcZD8aHnioT1"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "receivedAt": "2026-12-14T13:34:39.035Z",
+  "input": {
+    "session_id": "78c43d55-08b1-479b-8907-87ef2bd57900",
+    "transcript_path": "/Users/USER/.claude/projects/-Users-USER-office-probe/78c43d55-08b1-479b-8907-87ef2bd57900.jsonl",
+    "cwd": "/Users/USER/office-probe",
+    "scratchpad_dir": "/private/tmp/claude-501/-Users-USER-office-probe/78c43d55-08b1-479b-8907-87ef2bd57900/scratchpad",
+    "prompt_id": "45c50f15-3880-46da-8f80-c0c81710a3f9",
+    "permission_mode": "auto",
+    "agent_id": "ac68adb809e81b423",
+    "agent_type": "",
+    "effort": {
+      "level": "medium"
+    },
+    "hook_event_name": "SubagentStop",
+    "stop_hook_active": false,
+    "agent_transcript_path": "/Users/USER/.claude/projects/-Users-USER-office-probe/78c43d55-08b1-479b-8907-87ef2bd57900/subagents/agent-ac68adb809e81b423.jsonl",
+    "last_assistant_message": "[redacted: main-session text]",
+    "background_tasks": [],
+    "session_crons": []
+  }
+}

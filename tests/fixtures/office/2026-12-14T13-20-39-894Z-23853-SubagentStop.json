@@ -1,0 +1,36 @@
+{
+  "receivedAt": "2026-12-14T13:20:39.895Z",
+  "input": {
+    "session_id": "78c43d55-08b1-479b-8907-87ef2bd57900",
+    "transcript_path": "/Users/USER/.claude/projects/-Users-USER-office-probe/78c43d55-08b1-479b-8907-87ef2bd57900.jsonl",
+    "cwd": "/Users/USER/office-probe",
+    "scratchpad_dir": "/private/tmp/claude-501/-Users-USER-office-probe/78c43d55-08b1-479b-8907-87ef2bd57900/scratchpad",
+    "prompt_id": "f88b21ce-2c2d-42e2-b2f0-21cdd2088203",
+    "permission_mode": "auto",
+    "agent_id": "a34ac0fe0e671c268",
+    "agent_type": "office:probe-reader",
+    "effort": {
+      "level": "medium"
+    },
+    "hook_event_name": "SubagentStop",
+    "stop_hook_active": false,
+    "agent_transcript_path": "/Users/USER/.claude/projects/-Users-USER-office-probe/78c43d55-08b1-479b-8907-87ef2bd57900/subagents/agent-a34ac0fe0e671c268.jsonl",
+    "background_tasks": [
+      {
+        "id": "a34ac0fe0e671c268",
+        "type": "subagent",
+        "status": "running",
+        "description": "Office probe reader parallel 1",
+        "agent_type": "office:probe-reader"
+      },
+      {
+        "id": "af687aeae1efacb4c",
+        "type": "subagent",
+        "status": "running",
+        "description": "Office probe reader parallel 2",
+        "agent_type": "office:probe-reader"
+      }
+    ],
+    "session_crons": []
+  }
+}

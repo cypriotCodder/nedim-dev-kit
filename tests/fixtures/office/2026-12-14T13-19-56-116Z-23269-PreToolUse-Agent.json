@@ -1,0 +1,22 @@
+{
+  "receivedAt": "2026-12-14T13:19:56.120Z",
+  "input": {
+    "session_id": "78c43d55-08b1-479b-8907-87ef2bd57900",
+    "transcript_path": "/Users/USER/.claude/projects/-Users-USER-office-probe/78c43d55-08b1-479b-8907-87ef2bd57900.jsonl",
+    "cwd": "/Users/USER/office-probe",
+    "scratchpad_dir": "/private/tmp/claude-501/-Users-USER-office-probe/78c43d55-08b1-479b-8907-87ef2bd57900/scratchpad",
+    "prompt_id": "8fe7a08f-424f-40bd-803b-bc96e7fc91d6",
+    "permission_mode": "auto",
+    "effort": {
+      "level": "medium"
+    },
+    "hook_event_name": "PreToolUse",
+    "tool_name": "Agent",
+    "tool_input": {
+      "description": "Office probe reader parallel 1",
+      "prompt": "Read the files under src/.",
+      "subagent_type": "office:probe-reader"
+    },
+    "tool_use_id": "toolu_018NCwHXgCBy3LHeJ6JRuJPh"
+  }
+}

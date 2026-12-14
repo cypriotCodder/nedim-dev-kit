@@ -1,0 +1,34 @@
+{
+  "receivedAt": "2026-12-14T13:19:56.831Z",
+  "input": {
+    "session_id": "78c43d55-08b1-479b-8907-87ef2bd57900",
+    "transcript_path": "/Users/USER/.claude/projects/-Users-USER-office-probe/78c43d55-08b1-479b-8907-87ef2bd57900.jsonl",
+    "cwd": "/Users/USER/office-probe",
+    "scratchpad_dir": "/private/tmp/claude-501/-Users-USER-office-probe/78c43d55-08b1-479b-8907-87ef2bd57900/scratchpad",
+    "prompt_id": "8fe7a08f-424f-40bd-803b-bc96e7fc91d6",
+    "permission_mode": "auto",
+    "effort": {
+      "level": "medium"
+    },
+    "hook_event_name": "PostToolUse",
+    "tool_name": "Agent",
+    "tool_input": {
+      "description": "Office probe reader parallel 1",
+      "prompt": "Read the files under src/.",
+      "subagent_type": "office:probe-reader"
+    },
+    "tool_response": {
+      "isAsync": true,
+      "status": "async_launched",
+      "agentId": "a34ac0fe0e671c268",
+      "description": "Office probe reader parallel 1",
+      "resolvedModel": "claude-haiku-5-5",
+      "prompt": "Read the files under src/.",
+      "outputFile": "/private/tmp/claude-501/-Users-USER-office-probe/78c43d55-08b1-479b-8907-87ef2bd57900/tasks/a34ac0fe0e671c268.output",
+      "canReadOutputFile": true,
+      "canContinueAgent": true
+    },
+    "tool_use_id": "toolu_018NCwHXgCBy3LHeJ6JRuJPh",
+    "duration_ms": 31
+  }
+}
