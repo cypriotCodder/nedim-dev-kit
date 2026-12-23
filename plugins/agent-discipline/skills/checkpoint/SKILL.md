@@ -8,7 +8,7 @@ description: Close out a unit of agent work — run all checks, get an independe
 This keeps the codebase and its documentation in sync, so the next session starts clean.
 
 1. **UI changed?** If `.tsx/.css/.vue/.svelte` files changed and DESIGN.md exists, run `/agent-discipline:ui-review` for the affected routes first. It changes code, and everything below has to see those changes.
-2. **Checks.** Run `npm run check` (or the project's equivalent from CLAUDE.md). Fix failures this task caused. If something was already failing before the task, say so explicitly and don't hide it.
+2. **Checks.** Run the local checks CLAUDE.md names; if it names none, `npm run check`. Fix failures this task caused. If something was already failing before the task, say so explicitly and don't hide it.
 3. **Scope check.** List what really changed with `git status --porcelain --untracked-files=all` and `git diff HEAD --stat`, which together cover staged, unstaged and new files. Flag any changed file that is outside the active spec's "Where the code goes", along with diffs over ~400 lines, new dependencies, and deleted tests.
 4. **Independent review.** Launch the `agent-discipline:code-reviewer` agent on the same set of changes (`git diff HEAD` plus untracked files). Fix anything it marks **must-fix**, then re-run step 2 if you changed code. List the **should-fix** items for the user and don't silently expand the scope.
 5. **Update the map.**
